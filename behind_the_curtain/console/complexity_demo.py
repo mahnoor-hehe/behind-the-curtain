@@ -4,9 +4,15 @@ structures, measured with the step counters. As n grows 10x, an O(n)
 column grows about 10x while an O(1) column stays flat.
 """
 
+import random
+
 from dsa.array import Array
+from dsa.counter import StepCounter
 from dsa.linked_lists import SinglyLinkedList, DoublyLinkedList
 from dsa.hash_table import HashTable
+from dsa.searching import linear_search, binary_search
+from dsa.sorting import run_sort, sort_names
+from dsa.trees import BinarySearchTree, AVLTree
 from console.helpers import print_title, pause
 
 SIZES = (10, 100, 1000)
@@ -85,10 +91,73 @@ def race_append():
     print("  rare. The cost per append stays near 2: amortized O(1).")
 
 
+def race_sorts():
+    print()
+    print("  RACE 5: sort n random numbers (comparisons made by each sort)")
+    print(f"  {'n':>10} | {'10':>8} | {'100':>8} | {'1000':>8}")
+    originals = []
+    for n in SIZES:
+        numbers = Array(n)
+        generator = random.Random(n)            # same numbers every run
+        for _ in range(n):
+            numbers.append(generator.randint(1, 9999))
+        originals.append(numbers)
+    for name in sort_names():
+        row = f"  {name:>10}"
+        for numbers in originals:
+            counter = run_sort(name, numbers.copy())
+            row += f" | {counter.comparisons:>8}"
+        print(row)
+    print("  Growing n by 10x costs bubble, selection and insertion about 100x")
+    print("  (O(n^2)), but merge, quick and heap only about 15x (O(n log n)).")
+
+
+def race_search():
+    print()
+    print("  RACE 6: search a SORTED Array for its last item")
+    print_row("n", "Linear comparisons", "Binary comparisons")
+    for n in SIZES:
+        numbers = Array(n)
+        for i in range(n):
+            numbers.append(i)
+        linear = StepCounter()
+        binary = StepCounter()
+        linear_search(numbers, n - 1, counter=linear)
+        binary_search(numbers, n - 1, counter=binary)
+        print_row(n, linear.comparisons, binary.comparisons)
+    print("  Linear search checks every item: O(n).")
+    print("  Binary search halves the range each look: O(log n).")
+
+
+def race_trees():
+    print()
+    print("  RACE 7: insert keys 1..n IN SORTED ORDER, then find key n")
+    print_row("n", "BST height / comps", "AVL height / comps")
+    for n in (10, 100, 500):
+        plain = BinarySearchTree()
+        balanced = AVLTree()
+        for key in range(1, n + 1):
+            plain.insert(key)
+            balanced.insert(key)
+        plain.counter.reset()
+        balanced.counter.reset()
+        plain.find(n)
+        balanced.find(n)
+        print_row(n, f"{plain.height()} / {plain.counter.comparisons}",
+                  f"{balanced.height()} / {balanced.counter.comparisons}")
+    print("  Sorted keys turn a plain BST into a stick: O(n).")
+    print("  The AVL tree rotates to stay balanced: O(log n).")
+
+
 def run_demo():
-    print_title("COMPLEXITY RACE  |  same job, different structures")
+    print_title("COMPLEXITY RACE  |  data structures")
     race_insert_front()
     race_remove_last()
     race_find()
     race_append()
+    pause()
+    print_title("COMPLEXITY RACE  |  algorithms")
+    race_sorts()
+    race_search()
+    race_trees()
     pause()
