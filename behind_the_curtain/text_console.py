@@ -1,5 +1,6 @@
 """
-text_console.py - Text-based DSA Test Console (Phase 1).
+text_console.py - Text-based DSA Test Console.
+(To play the game itself in the terminal, run text_game.py instead.)
 
 Run it from the project folder (the folder that contains dsa/):
     python text_console.py          open the menus
@@ -9,18 +10,24 @@ Run it from the project folder (the folder that contains dsa/):
 import sys
 
 from console import array_menu, linked_list_menu, stack_queue_menu, hash_table_menu
-from console import complexity_demo, rules_check
+from console import heap_menu, tree_menu, graph_menu, search_sort_menu
+from console import complexity_demo, rules_check, game_checks
 from console.helpers import CheckReport, ask, pause, print_title
 
 
 def run_all_checks():
     """Run every self-check and the rules scan. Returns True if all passed."""
-    print_title("SELF-CHECKS  |  Phase 1 data structures")
+    print_title("SELF-CHECKS  |  DSA library and game logic")
     report = CheckReport()
     array_menu.run_checks(report)
     linked_list_menu.run_checks(report)
     stack_queue_menu.run_checks(report)
     hash_table_menu.run_checks(report)
+    heap_menu.run_checks(report)
+    tree_menu.run_checks(report)
+    graph_menu.run_checks(report)
+    search_sort_menu.run_checks(report)
+    game_checks.run_checks(report)
     rules_check.run_checks(report)
     report.print_summary()
     return report.failed == 0
@@ -37,6 +44,13 @@ def show_main_menu():
     print("   7  Circular queue ........ active lead desk")
     print("   8  Deque ................. notebook")
     print("   9  Hash table ............ suspects by ID")
+    print("  10  Heap / priority queue . leads ranked by urgency")
+    print("  11  Binary tree ........... witness dialogue")
+    print("  12  Binary search tree .... case records index")
+    print("  13  AVL tree .............. self-balancing records index")
+    print("  14  Graph ................. museum map and suspect network")
+    print("  15  Searching ............. records computer")
+    print("  16  Sorting ............... timeline wall")
     print("   R  Complexity race (step counters side by side)")
     print("   T  Run all self-checks")
     print("   Q  Quit")
@@ -64,6 +78,20 @@ def main():
             stack_queue_menu.run_deque_menu()
         elif choice == "9":
             hash_table_menu.run_menu()
+        elif choice == "10":
+            heap_menu.run_menu()
+        elif choice == "11":
+            tree_menu.run_dialogue_menu()
+        elif choice == "12":
+            tree_menu.run_bst_menu()
+        elif choice == "13":
+            tree_menu.run_avl_menu()
+        elif choice == "14":
+            graph_menu.run_menu()
+        elif choice == "15":
+            search_sort_menu.run_search_menu()
+        elif choice == "16":
+            search_sort_menu.run_sort_menu()
         elif choice == "r":
             complexity_demo.run_demo()
         elif choice == "t":

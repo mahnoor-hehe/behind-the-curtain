@@ -12,4 +12,5 @@ Rules for every file in this folder:
 
 Phase 1 files: counter.py, array.py, linked_lists.py, stack_queue.py,
                hash_table.py
+Phase 2 files: heap.py, trees.py, graph.py, searching.py, sorting.py
 """

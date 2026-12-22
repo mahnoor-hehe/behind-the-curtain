@@ -1,4 +1,6 @@
 """
+array.py - Our own Array class.
+
 Game use: the evidence inventory and the suspect list.
 
 How it works
